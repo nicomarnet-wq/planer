@@ -676,15 +676,20 @@ function eventImport(text){
   S.evAt=+today().slice(8)+'.'+(+today().slice(5,7))+'., '+now.slice(11);
   return rows.length;
 }
-/* Automatischer Import: Der iPhone-Kurzbefehl öffnet die Adresse des Planers mit #health=<Zeile> oder #termine=<Zeilen> am Ende.
+/* Automatischer Import: Der iPhone-Kurzbefehl öffnet die Adresse des Planers mit #health=<Zeile>, #termine=<Zeilen> oder #health=<Zeile>&termine=<Zeilen> am Ende.
    Der Teil nach # bleibt im Browser und wird nicht an einen Server gesendet. */
 function fromLink(){
-  var m=/^#(health|termine)=(.*)$/.exec(location.hash),t,u,n;if(!m)return;
-  try{t=decodeURIComponent(m[2].replace(/\+/g,' '));}catch(e){t=m[2];}
+  var m=/^#(?:health=(.*?))?(?:(?:^#|&)?termine=(.*))?$/.exec(location.hash),t,g,u,n=0,ok=false,say=[];if(!m||(m[1]==null&&m[2]==null))return;
+  function dec(v){try{return decodeURIComponent(v.replace(/\+/g,' '));}catch(e){return v;}}
   try{history.replaceState(null,'',location.href.split('#')[0]);}catch(e){location.hash='';}
   u=snap();close();
-  if(m[1]==='termine'){n=eventImport(t);if(n){save();yearView=false;go('kal',today());toast((n===1?'1 Termin':n+' Termine')+' vom iPhone übernommen',u);}else toast(t.trim()?'Termine kamen an, aber das Datum war nicht lesbar.':'Der Kurzbefehl hat keine Termine geliefert.');return;}
-  if(healthImport(t).n){save();go('tag',today());toast('Health-Daten übernommen',u);}else toast('Der Kurzbefehl hat keine Werte geliefert.');
+  if(m[1]!=null){g=dec(m[1]);ok=healthImport(g).n>0;}
+  if(m[2]!=null){t=dec(m[2]);n=eventImport(t);}
+  if(ok||n)save();
+  if(ok)say.push('Health-Daten');if(n)say.push(n===1?'1 Termin':n+' Termine');
+  if(m[2]!=null&&m[1]==null){yearView=false;go('kal',n?today():null);}else go('tag',today());
+  if(say.length)toast(say.join(' und ')+' übernommen'+(m[1]!=null&&!ok?', noch keine Yazio-Werte':''),u);
+  else toast(t&&t.trim()?'Termine kamen an, aber das Datum war nicht lesbar.':m[2]==null?'Der Kurzbefehl hat keine Werte geliefert.':m[1]==null?'Der Kurzbefehl hat keine Termine geliefert.':'Noch keine neuen Werte oder Termine.');
 }
 window.addEventListener('hashchange',fromLink);
 load();warn();render();fromLink();
