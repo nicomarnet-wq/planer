@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#141218">
 <title>Planer 2027</title>
 <meta name="robots" content="noindex">
 <style>
-:root{--desk:#e9eeea;--sheet:#fcfdfc;--soft:#f0f4f1;--line:#d3dcd6;--line2:#7d8f85;--ink:#15211b;--mute:#53635a;--a:#17693d;--on:#fff;--tint:#dcebe1;--bad:#a92a2a;--board:#15211b;--digit:#ffd257;--btxt:#c4d1c9}
-@media screen{html.dark{--desk:#0f1512;--sheet:#18201c;--soft:#212b26;--line:#323f38;--line2:#74877c;--ink:#e6eee9;--mute:#a2b3a9;--a:#74cc98;--on:#0f1a14;--tint:#21402f;--bad:#ff9a92;--board:#26322c}}
+:root{--desk:#efedf3;--sheet:#fff;--soft:#efecf4;--line:#dfdae6;--line2:#857d92;--ink:#1c1922;--mute:#5f586b;--a:#b0412a;--b:#1c6b87;--on:#fff;--tint:#e7e2ed;--bad:#b3261e;--hov:#e2ddea;--sel:#1c1922;--selt:#fff}
+@media screen{html.dark{--desk:#141218;--sheet:#1f1c25;--soft:#2b2733;--line:#37323f;--line2:#81798e;--ink:#f4f1f7;--mute:#aca5b8;--a:#ff8a6b;--b:#86cfe6;--on:#1d1210;--tint:#2b2733;--bad:#ff9c9c;--hov:#3a3445;--sel:#f4f1f7;--selt:#17141c}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.45 "Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
 button,input,select,textarea{font:inherit;color:inherit;margin:0}
 button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
@@ -108,7 +109,7 @@ table{border-collapse:collapse;width:100%}
 .cell:disabled{opacity:.25;cursor:default}
 .sum{font-weight:700;white-space:nowrap}
 .goal+.goal{margin-top:38px}
-.goal h2 button{font-weight:700;text-align:left}.goal h2 button:hover{text-decoration:underline}
+.goal h2 button{font-weight:600;text-align:left}.goal h2 button:hover{text-decoration:underline}
 .goal h2 small{white-space:nowrap;padding-left:12px}
 .meas{display:grid;grid-template-columns:260px minmax(0,1fr);grid-gap:28px;padding:16px 0 4px}
 .now{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:normal}
@@ -146,25 +147,55 @@ details .row{min-height:42px;max-width:380px}
 .dlg .hint{margin-bottom:10px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--sheet);border-radius:8px;padding:6px 16px;display:flex;align-items:center;z-index:60;width:-webkit-max-content;width:max-content;max-width:calc(100vw - 24px);min-height:48px}
 .toast button{font-weight:700;padding:8px 0 8px 16px;text-decoration:underline}
+/* Moderner Kartenlook */
+html{color-scheme:light}html.dark{color-scheme:dark}
+h1,h2,h3,.now,.stats b,.board b,.strip b,.wd h3 b,.brand{font-family:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:600}
+input,select,textarea{background:var(--desk);border-radius:12px;padding:9px 14px;min-height:44px}
+.btn{background:var(--soft);border-color:transparent;border-radius:14px;min-height:44px;padding:8px 16px}.btn:hover{background:var(--hov)}
+.ico{border-radius:14px;width:44px;height:44px;color:var(--mute)}.ico:hover:enabled{color:var(--ink)}
+.top{padding:18px 20px 14px}
+.tabs button{border-radius:14px;padding:10px 14px}.tabs button:hover{background:var(--sheet)}.tabs button[aria-current=page]{box-shadow:none;background:var(--soft);font-weight:600}
+.board{background:var(--sheet);color:var(--mute);border-radius:16px;padding:8px 6px}.board:hover{background:var(--soft)}.board span+span{border-color:var(--line)}.board b{font-size:20px;color:var(--ink)}
+main{background:none;border:0;border-radius:0;padding:8px 20px 32px;max-width:1180px}
+.head h1{font-size:34px;letter-spacing:-.02em}
+.strip{border:0;border-radius:0;overflow:visible;grid-gap:8px;margin-bottom:16px}
+.strip button{border:0;background:var(--sheet);border-radius:16px;min-height:78px}
+.strip button:hover:enabled{background:var(--soft)}.strip button[aria-pressed=true],.strip button[aria-pressed=true]:hover:enabled{background:var(--sel);color:var(--selt)}.strip button[aria-pressed=true] b{color:var(--selt)}
+.cols{grid-gap:16px;align-items:start}.cols section,.goal{background:var(--sheet);border-radius:24px;padding:22px 24px}
+section+section{margin-top:16px}.goal+.goal{margin-top:16px}
+h2{border:0;font-size:21px;padding-bottom:12px}
+.row:last-child,.amt:last-of-type{border-bottom:0}
+.chk i{width:28px;height:28px;border-radius:10px}
+.amt{padding:16px 0}.amt+.amt{--a:var(--b)}.amt input{text-align:center;font-weight:600}.bar{height:12px;border-radius:6px;margin:12px 0}.bar i{border-radius:6px}
+.week{border:0;grid-gap:8px}.wd{border:0;background:var(--sheet);border-radius:18px;padding:12px 10px}.wd.today{background:var(--sheet);box-shadow:inset 0 0 0 2px var(--line2)}.wd.out{opacity:.5}.wd .plus{border-radius:12px}
+.wd .chk i{border-radius:7px;width:20px;height:20px}
+.hab{background:var(--sheet);border-radius:24px;border-collapse:separate;border-spacing:0;padding:20px 24px}
+.cell{border:2px solid transparent;background:var(--soft);border-radius:12px;height:46px}.cell.free{border-color:var(--line);background:none}
+.stats{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;grid-gap:16px;margin:0 0 16px}
+.stats div,.stats .hero{background:var(--sheet);color:var(--mute);border-radius:24px;padding:20px 24px;margin:0;display:flex;flex-direction:column;justify-content:flex-end}
+.stats .hero b{font:inherit;font-size:64px;font-weight:600;line-height:1.05;letter-spacing:-.03em;color:var(--ink)}
+.bars i{width:62%;max-width:44px;border-radius:8px 8px 0 0}.bars{border-color:var(--line)}
+.dlg{border-radius:24px;padding:24px}.days button{border-radius:12px;border-color:transparent;background:var(--soft)}
+.toast{background:var(--sel);color:var(--selt);border-radius:16px}.tip{border-radius:8px}.warn{border-radius:16px}
 @media (max-width:860px){
   body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
   .top{padding:10px 14px}.brand{flex:1;margin:0}
   .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--sheet);border-top:1px solid var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
   .tabs button{flex:1 1 auto;padding:0 2px;height:58px;font-size:13px;text-align:center}
-  .tabs button[aria-current=page]{box-shadow:inset 0 3px 0 var(--a)}
-  main{border-width:1px 0;border-radius:0;padding:18px 14px 26px;margin:0;min-height:0}
-  .head{flex-wrap:wrap}.head h1{font-size:25px;flex:1 1 auto}.head .btn{padding:8px 10px}
-  .cols,.meas{grid-template-columns:minmax(0,1fr)}.cols{grid-gap:30px}
-  .week{display:block}.wd{border-left:0;border-top:1px solid var(--line);min-height:0;padding:10px 4px}.wd:first-child{border-top:0}
+  .tabs button,.tabs button:hover{background:none;border-radius:0}.tabs button[aria-current=page]{background:none;color:var(--a)}
+  main{padding:6px 14px 26px;margin:0;min-height:0}.top{padding:12px 14px 8px}.strip{grid-gap:5px;margin-bottom:12px}.strip button{border-radius:13px}.cols section,.goal,.hab{padding:18px;border-radius:22px}
+  .head h1{font-size:25px}.head .btn{padding:8px 10px}
+  .cols,.meas{grid-template-columns:minmax(0,1fr)}.cols{grid-gap:12px}section+section,.goal+.goal{margin-top:12px}
+  .week{grid-template-columns:minmax(0,1fr)}.wd{min-height:0;padding:12px 16px}
   .wd h3 b{display:inline;margin-right:8px}.wd .plus{margin-top:4px}
   .hab thead th:first-child{width:0}.hab tr{display:flex;flex-wrap:wrap}.hab td,.hab th{flex:1;min-width:0}
   .hab td:first-child,.hab .sum{flex:none;width:50%;padding:8px 0 0}.hab .sum{order:0;text-align:right!important;border-top:1px solid var(--line);padding-top:12px!important}
   .hab td.c{border-top:0;padding-bottom:10px;order:1}.hab thead .x{display:none}
   .toast{bottom:calc(74px + env(safe-area-inset-bottom))}
-  .stats{margin-right:0}.stats div{padding-right:22px}.stats .hero{width:100%;margin-right:0}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px;margin-bottom:12px}.stats .hero{grid-column:1/-1}.stats div{padding:14px;border-radius:18px;font-size:14px}.stats b{font-size:22px}
 }
 @media (max-width:360px){.board span{padding:0 6px}.tabs button{font-size:12px}.brand{font-size:17px}}
-@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.top,.toast,.ov,.warn,.ico,form,.plus,.btn{display:none!important}main{border:0;padding:0}body{background:#fff}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.top,.toast,.ov,.warn,.ico,form,.plus,.btn{display:none!important}main{border:0;padding:0}body{background:#fff}.cols section,.goal,.wd,.hab{border:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -265,7 +296,7 @@ function go(v,d){if(v!==view)window.scrollTo(0,0);view=v;if(d)sel=clamp(d);rende
 function commit(){save();render();}
 function render(){
   var act=document.activeElement,key=act&&act.getAttribute&&act.getAttribute('data-k'),v=$('view'),t=$('tabs'),b=$('board');
-  document.documentElement.className=(S.theme?S.theme==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'';
+  document.documentElement.className=S.theme==='light'?'':'dark';
   empty(t);TABS.forEach(function(x){put(t,h('button',{'data-k':'t'+x[0],'aria-current':view===x[0]?'page':null,onclick:function(){go(x[0]);}},x[1]));});
   empty(b);b.setAttribute('aria-label','Punktestand: '+sumW(monday(sel))+' in dieser Woche, '+pts().all+' gesamt');
   put(b,[h('span',{},h('b',{},sumW(monday(sel))),'KW '+kw(sel)),h('span',{},h('b',{},pts().all),'Gesamt')]);
@@ -459,7 +490,7 @@ function settings(){
     r.onload=function(){var o;try{o=JSON.parse(r.result);}catch(e){}if(!o||o.app!==KEY){close();toast('Das ist keine Sicherung dieses Planers. Es wurde nichts geändert.');return;}var u=snap();S=clean(o);close();commit();toast('Sicherung geladen',u);};r.readAsText(f);}});
   dialog('Einstellungen',h('div',{},h('p',{class:'hint'},'Deine Einträge liegen nur in diesem Browser auf diesem Gerät. Speichere hier eine Sicherung und lade sie auf dem anderen Gerät. Dort ersetzt sie den bisherigen Stand. Zuletzt gesichert: '+(S.saved?dm(S.saved)+' '+S.saved.slice(0,4):'noch nie')+'.'),
     h('div',{class:'acts',style:'margin-top:0;margin-bottom:18px'},h('button',{class:'btn pri',onclick:backup},'Sicherung speichern'),h('button',{class:'btn',onclick:function(){file.click();}},'Sicherung laden'),file),
-    h('div',{class:'f'},h('label',{'for':'theme'},'Darstellung'),h('select',{id:'theme',onchange:function(){S.theme=this.value;commit();}},[['','Wie das Gerät'],['light','Hell'],['dark','Dunkel']].map(function(o){return h('option',{value:o[0],selected:S.theme===o[0]},o[1]);}))),
+    h('div',{class:'f'},h('label',{'for':'theme'},'Darstellung'),h('select',{id:'theme',onchange:function(){S.theme=this.value;commit();}},[['','Dunkel'],['light','Hell']].map(function(o){return h('option',{value:o[0],selected:S.theme===o[0]},o[1]);}))),
     h('div',{class:'acts'},h('span'),h('button',{class:'btn',onclick:close},'Schließen'))));
 }
 /* Import aus Apple Health. Je Zeile ein Tag: 2027-01-05; Eiweiß=132; Kalorien=2540; Training=Krafttraining; Gewicht=67,8 */
