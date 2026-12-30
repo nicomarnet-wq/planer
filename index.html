@@ -643,11 +643,26 @@ window.addEventListener('storage',function(e){if(e.key===KEY&&e.newValue){close(
 if(window.matchMedia){var mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',render);}
 /* Termine aus dem iPhone-Kalender. Je Zeile: 2027-01-05 18:30; Zahnarzt  oder mit Ende: 2027-01-05 18:30; 2027-01-05 19:30; Zahnarzt
    Alles ab jetzt wird durch die Liste ersetzt, damit auch gelöschte und verschobene Termine stimmen. Vergangenes bleibt. */
+function stamp(s){ // Datum am Zeilenanfang: 2027-01-05 18:30, 5. Jan. 2027 um 18:30 oder 05.01.2027, 18:30
+  var m,d,k,t='';
+  if((m=/^\s*(\d{4})-(\d\d)-(\d\d)T?/.exec(s)))d=m[1]+'-'+m[2]+'-'+m[3];
+  else if((m=/^\s*(?:[a-zäöü]+\.?,?\s+)?(\d{1,2})\.(\d{1,2})\.(\d{4})/i.exec(s)))d=m[3]+'-'+p2(+m[2])+'-'+p2(+m[1]);
+  else if((m=/^\s*(?:[a-zäöü]+\.?,?\s+)?(\d{1,2})\.?\s*([a-zäöü]{3,9})\.?\s*(\d{4})/i.exec(s))){
+    k=['jan','feb','mär','apr','mai','jun','jul','aug','sep','okt','nov','dez'].indexOf(m[2].toLowerCase().slice(0,3).replace('mar','mär').replace('mrz','mär').replace('may','mai').replace('oct','okt').replace('dec','dez'));if(k<0)return null;
+    d=m[3]+'-'+p2(k+1)+'-'+p2(+m[1]);
+  }
+  if(!d||!isDate(d))return null;
+  s=s.slice(m[0].length);m=/^,?\s*(?:um\s+)?(\d{1,2}):(\d\d)(?::\d\d)?(?:\s*Uhr\b)?/i.exec(s);
+  if(m){t=p2(+m[1])+':'+m[2];if(!isTime(t))return null;s=s.slice(m[0].length);}
+  return {date:d,time:t,rest:s.replace(/^\s*[;,|]?\s*/,'')};
+}
 function eventImport(text){
-  var rows=[],have={},x=new Date(),now=today()+' '+p2(x.getHours())+':'+p2(x.getMinutes()),c='(\\d{4}-\\d\\d-\\d\\d)[ T]+(\\d\\d:\\d\\d)\\s*;\\s*',re=new RegExp('^\\s*'+c+'(?:'+c+')?(\\S.*?)\\s*$');
+  var rows=[],have={},x=new Date(),now=today()+' '+p2(x.getHours())+':'+p2(x.getMinutes());
   function key(e){return e.date+e.time+e.title;}
   text.split(/\r?\n/).forEach(function(line){
-    var m=re.exec(line),e,all;if(!m||!isDate(m[1])||!isTime(m[2]))return;
+    var a=stamp(line),b,m,e,all;if(!a)return;
+    b=stamp(a.rest);if(b&&!b.time)b=null;
+    m=[0,a.date,a.time||'00:00',b&&b.date,b&&b.time,(b||a).rest.trim()];if(!m[5])return;
     all=m[2]==='00:00'&&(!m[4]||m[4]==='00:00'||m[4]==='23:59');
     e={title:m[5].slice(0,300),date:m[1],time:all?'':m[2],end:'',till:''};
     if(m[3]&&isDate(m[3])){e.end=m[4]==='00:00'&&m[3]>m[1]?plus(m[3],-1):m[3];if(e.end<=e.date)e.end='';if(!all&&isTime(m[4]))e.till=m[4];}
@@ -668,7 +683,7 @@ function fromLink(){
   try{t=decodeURIComponent(m[2].replace(/\+/g,' '));}catch(e){t=m[2];}
   try{history.replaceState(null,'',location.href.split('#')[0]);}catch(e){location.hash='';}
   u=snap();close();
-  if(m[1]==='termine'){n=eventImport(t);if(n){save();yearView=false;go('kal',today());toast((n===1?'1 Termin':n+' Termine')+' vom iPhone übernommen',u);}else toast('Der Kurzbefehl hat keine Termine geliefert.');return;}
+  if(m[1]==='termine'){n=eventImport(t);if(n){save();yearView=false;go('kal',today());toast((n===1?'1 Termin':n+' Termine')+' vom iPhone übernommen',u);}else toast(t.trim()?'Termine kamen an, aber das Datum war nicht lesbar.':'Der Kurzbefehl hat keine Termine geliefert.');return;}
   if(healthImport(t).n){save();go('tag',today());toast('Health-Daten übernommen',u);}else toast('Der Kurzbefehl hat keine Werte geliefert.');
 }
 window.addEventListener('hashchange',fromLink);
