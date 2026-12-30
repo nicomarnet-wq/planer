@@ -177,6 +177,24 @@ h2{border:0;font-size:21px;padding-bottom:12px}
 .bars i{width:62%;max-width:44px;border-radius:8px 8px 0 0}.bars{border-color:var(--line)}
 .dlg{border-radius:24px;padding:24px}.days button{border-radius:12px;border-color:transparent;background:var(--soft)}
 .toast{background:var(--sel);color:var(--selt);border-radius:16px}.tip{border-radius:8px}.warn{border-radius:16px}
+.seg{display:flex;background:var(--sheet);border-radius:14px;padding:4px;margin-right:6px}.seg button{min-height:38px;padding:0 14px;border-radius:11px;color:var(--mute);font-weight:600}.seg button[aria-pressed=true]{background:var(--sel);color:var(--selt)}
+.month{display:grid;grid-template-columns:minmax(0,1fr) 310px;grid-gap:16px;align-items:start}
+.cal,.month aside,.mini,.holl{background:var(--sheet);border-radius:24px;padding:18px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-gap:6px}
+.cal .w{font-size:13px;font-weight:600;color:var(--mute);text-align:center;padding-bottom:4px}
+.day{background:var(--soft);border-radius:14px;min-height:98px;padding:7px;display:flex;flex-direction:column;overflow:hidden;border:2px solid transparent}
+.day:hover{background:var(--hov)}.day[aria-pressed=true]{border-color:var(--ink)}
+.day .n{font-weight:600;width:28px;line-height:28px;text-align:center;border-radius:10px;flex:none}.day.we .n{color:var(--mute)}.day.hol .n{color:var(--b)}.day.today .n{background:var(--a);color:var(--on)}
+.hn{color:var(--b);font-size:12px;line-height:1.25;font-weight:600;overflow:hidden;text-overflow:ellipsis;display:block;flex:none}
+.chip{font-size:12px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;flex:none}.chip:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--a);margin:0 5px 1px 1px}
+.chip.y{color:var(--mute);text-decoration:line-through}.chip.y:before{background:var(--line2)}.more{font-size:12px;color:var(--mute)}
+.month aside .hn{font-size:14px;padding-bottom:6px}
+.year{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:16px}
+.mini h2{font-size:17px;padding:0 0 4px}.mini h2 button{min-height:36px}.mini h2 button:hover{text-decoration:underline}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:13px}.mg i{font-style:normal;color:var(--mute);font-size:12px;padding-bottom:4px}
+.mg button{height:32px;text-align:center;border-radius:9px;position:relative}.mg button:hover{background:var(--hov)}.mg .we{color:var(--mute)}.mg .hol{color:var(--b);font-weight:700}.mg .today{background:var(--a);color:var(--on);font-weight:700}
+.mg b{position:absolute;left:50%;bottom:2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--a)}.mg .today b{background:var(--on)}
+.holl{margin-top:16px;padding:22px 24px}.holl ul{columns:3 230px;margin-top:14px}.holl li{padding:4px 0;break-inside:avoid}.holl li span{display:inline-block;width:128px;white-space:nowrap;color:var(--mute)}.holl select{max-width:280px;width:100%}
 @media (max-width:860px){
   body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
   .top{padding:10px 14px}.brand{flex:1;margin:0}
@@ -193,6 +211,11 @@ h2{border:0;font-size:21px;padding-bottom:12px}
   .hab td.c{border-top:0;padding-bottom:10px;order:1}.hab thead .x{display:none}
   .toast{bottom:calc(74px + env(safe-area-inset-bottom))}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px;margin-bottom:12px}.stats .hero{grid-column:1/-1}.stats div{padding:14px;border-radius:18px;font-size:14px}.stats b{font-size:22px}
+  .month{grid-template-columns:minmax(0,1fr);grid-gap:12px}.cal{padding:12px 10px;grid-gap:4px;border-radius:22px}.month aside{padding:18px;border-radius:22px}
+  .day{min-height:52px;padding:3px 0;align-items:center;border-radius:12px;flex-flow:row wrap;justify-content:center;align-content:flex-start}.day .n{width:100%;max-width:32px;line-height:26px;margin:0 6px}.day .hn,.day .more{display:none}
+  .chip{width:7px;height:7px;margin:3px 1px 0}.chip:before{margin:0;display:block}.chip{font-size:0}
+  .year{grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:10px}.mini{padding:12px 8px;border-radius:18px}.mini h2{padding-left:4px}.mg button{height:30px;font-size:12px}.holl{padding:18px;border-radius:22px;margin-top:12px}
+  .seg button{padding:0 10px}
 }
 @media (max-width:360px){.board span{padding:0 6px}.tabs button{font-size:12px}.brand{font-size:17px}}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.top,.toast,.ov,.warn,.ico,form,.plus,.btn{display:none!important}main{border:0;padding:0}body{background:#fff}.cols section,.goal,.wd,.hab{border:1px solid var(--line)}}
@@ -212,7 +235,7 @@ var KEY='mein-planer-2027',FIRST='2026-12-30',LAST='2027-12-31',DAY=864e5;
 var PT={h:5,t:10,s:25,z:200}; // Punkte: Gewohnheit, Aufgabe, Schritt zum Ziel, Ziel
 var MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 var WD=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'],WS=['Mo','Di','Mi','Do','Fr','Sa','So'];
-var TABS=[['tag','Tag'],['woche','Woche'],['gew','Gewohnheiten'],['ziele','Ziele'],['punkte','Punkte']];
+var TABS=[['tag','Tag'],['woche','Woche'],['kal','Kalender'],['gew','Gewohnheiten'],['ziele','Ziele'],['punkte','Punkte']];
 /* Datum: immer JJJJ-MM-TT, gerechnet in UTC */
 function p2(n){return (n<10?'0':'')+n;}
 function ms(d){return Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));}
@@ -242,7 +265,7 @@ function txt(v){return str(v,20000);}
 function start(){return {};}
 function clean(o){
   o=o&&typeof o==='object'?o:{};
-  return {app:KEY,theme:o.theme==='light'||o.theme==='dark'?o.theme:'',saved:isDate(o.saved)?o.saved:'',
+  return {app:KEY,land:LAND.some(function(x){return x[0]===o.land;})?o.land:'',theme:o.theme==='light'||o.theme==='dark'?o.theme:'',saved:isDate(o.saved)?o.saved:'',
     notes:dmap(o.notes,txt),focus:dmap(o.focus,txt),
     tasks:arr(o.tasks).filter(function(t){return t&&str(t.title)&&isDate(t.date)&&inY(t.date);}).map(function(t){return {id:str(t.id,40)||uid(),title:str(t.title),date:t.date,time:isTime(t.time)?t.time:'',done:!!t.done,note:txt(t.note)};}),
     habits:arr(o.habits).filter(function(h){return h&&str(h.name);}).map(function(h){return {id:str(h.id,40)||uid(),name:str(h.name,60),unit:str(h.unit,12),target:pos(h.target,0),
@@ -296,11 +319,12 @@ function go(v,d){if(v!==view)window.scrollTo(0,0);view=v;if(d)sel=clamp(d);rende
 function commit(){save();render();}
 function render(){
   var act=document.activeElement,key=act&&act.getAttribute&&act.getAttribute('data-k'),v=$('view'),t=$('tabs'),b=$('board');
+  HOL=holidays(S.land);
   document.documentElement.className=S.theme==='light'?'':'dark';
   empty(t);TABS.forEach(function(x){put(t,h('button',{'data-k':'t'+x[0],'aria-current':view===x[0]?'page':null,onclick:function(){go(x[0]);}},x[1]));});
   empty(b);b.setAttribute('aria-label','Punktestand: '+sumW(monday(sel))+' in dieser Woche, '+pts().all+' gesamt');
   put(b,[h('span',{},h('b',{},sumW(monday(sel))),'KW '+kw(sel)),h('span',{},h('b',{},pts().all),'Gesamt')]);
-  empty(v);put(v,{tag:vTag,woche:vWoche,gew:vGew,ziele:vZiele,punkte:vPunkte}[view]());
+  empty(v);put(v,{tag:vTag,woche:vWoche,kal:vKal,gew:vGew,ziele:vZiele,punkte:vPunkte}[view]());
   if(key)focusKey(key);
 }
 function head(title,small,step,back){
@@ -324,7 +348,7 @@ function addTask(v,d){var x=/^(\d{1,2})[:.](\d\d)(?:\s*Uhr)?\s+(.+)$/i.exec(v),t
 /* Tag */
 function vTag(){
   var d=sel,mon=monday(d),t=today(),w=[],i,main=[],free=[],f=document.createDocumentFragment();
-  put(f,head(lng(d),dayP(d)+(dayP(d)===1?' Punkt':' Punkte')+(d===t?' heute':' an diesem Tag'),1));
+  put(f,head(lng(d),dayP(d)+(dayP(d)===1?' Punkt':' Punkte')+(d===t?' heute':' an diesem Tag')+(HOL[d]?', '+HOL[d]:''),1));
   for(i=0;i<7;i++)(function(x){w.push(h('button',{disabled:!inY(x),'aria-pressed':String(x===d),'data-k':'s'+wd(x),'aria-label':lng(x)+', '+dayP(x)+' Punkte',onclick:function(){go('tag',x);}},WS[wd(x)],h('b',{},+x.slice(8)),h('em',{},dayP(x)?dayP(x)+' P':'')));})(plus(mon,i));
   put(f,h('div',{class:'strip'},w));
   S.habits.forEach(function(x){(x.wd.length&&x.wd.indexOf(wd(d))<0&&!x.ok[d]&&!x.val[d]?free:main).push(x);});
@@ -363,6 +387,76 @@ function vWoche(){
       h('button',{class:'plus','data-k':'a'+d,'aria-label':'Aufgabe am '+lng(d),onclick:function(){editTask(null,d);}},'+ Aufgabe')));
   })(plus(a,i));
   put(f,w);put(f,h('label',{class:'big','for':'focus'},'Das ist mir diese Woche wichtig'));put(f,note('focus',S.focus,a));
+  return f;
+}
+/* Kalender */
+var yearView=false;
+function hd(m,n){return '2027-'+p2(m+1)+'-'+p2(n);}
+function holidays(land){
+  var Y=2027,a=Y%19,b=Math.floor(Y/100),c=Y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+      h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
+      n=h+l-7*m+114,E=hd(Math.floor(n/31)-1,n%31+1),r={};
+  function add(day,name,ls){if(!ls||(land&&(' '+ls+' ').indexOf(' '+land+' ')>=0))r[day]=r[day]?r[day]+', '+name:name;}
+  add(hd(0,1),'Neujahr');add(hd(0,6),'Heilige Drei Könige','BW BY ST');add(hd(2,8),'Internationaler Frauentag','BE MV');
+  add(plus(E,-2),'Karfreitag');add(E,'Ostersonntag');add(plus(E,1),'Ostermontag');add(hd(4,1),'Tag der Arbeit');
+  add(plus(E,39),'Christi Himmelfahrt');add(plus(E,49),'Pfingstsonntag');add(plus(E,50),'Pfingstmontag');
+  add(plus(E,60),'Fronleichnam','BW BY HE NW RP SL');add(hd(7,15),'Mariä Himmelfahrt','SL BY');
+  add(hd(8,20),'Weltkindertag','TH');add(hd(9,3),'Tag der Deutschen Einheit');
+  add(hd(9,31),'Reformationstag','BB HB HH MV NI SN ST SH TH');add(hd(10,1),'Allerheiligen','BW BY NW RP SL');
+  var w=hd(10,22);while(wd(w)!==2)w=plus(w,-1);add(w,'Buß- und Bettag','SN');
+  add(hd(11,25),'1. Weihnachtstag');add(hd(11,26),'2. Weihnachtstag');
+  return r;
+}
+var LAND=[['','Nur bundesweite Feiertage'],['BW','Baden-Württemberg'],['BY','Bayern'],['BE','Berlin'],['BB','Brandenburg'],['HB','Bremen'],['HH','Hamburg'],['HE','Hessen'],['MV','Mecklenburg-Vorpommern'],['NI','Niedersachsen'],['NW','Nordrhein-Westfalen'],['RP','Rheinland-Pfalz'],['SL','Saarland'],['SN','Sachsen'],['ST','Sachsen-Anhalt'],['SH','Schleswig-Holstein'],['TH','Thüringen']];
+var HOL={};
+function dayCls(d,base){return base+(wd(d)>4?' we':'')+(HOL[d]?' hol':'')+(d===today()?' today':'');}
+function monthStart(d,n){var y=+d.slice(0,4),m=+d.slice(5,7)-1+n;return iso(Date.UTC(y,m,1));}
+function dayLabel(d,l){return lng(d)+(HOL[d]?', '+HOL[d]:'')+(l.length?', '+l.map(function(t){return t.title;}).join(', '):'');}
+function calHead(){
+  var m=monthStart(sel,0),home=clamp(today()),a=monthStart(sel,-1),z=monthStart(sel,1);
+  function mv(x){var e=plus(monthStart(x,1),-1);go('kal',home>=x&&home<=e?home:clamp(x));}
+  return h('div',{class:'head'},h('h1',{},yearView?'2027':MON[+m.slice(5,7)-1]+' '+m.slice(0,4)),
+    !yearView&&m!==monthStart(home,0)?h('button',{class:'btn','data-k':'now',onclick:function(){go('kal',home);}},'Heute'):null,
+    h('div',{class:'seg'},[['Monat',false],['Jahr',true]].map(function(x){return h('button',{'data-k':'v'+x[0],'aria-pressed':String(yearView===x[1]),onclick:function(){yearView=x[1];render();}},x[0]);})),
+    yearView?null:[h('button',{class:'ico','data-k':'prev','aria-label':'Voriger Monat',disabled:m<=FIRST,onclick:function(){mv(a);}},icon(L)),
+    h('button',{class:'ico','data-k':'next','aria-label':'Nächster Monat',disabled:z>LAST,onclick:function(){mv(z);}},icon(R))]);
+}
+function vKal(){return yearView?vJahr():vMonat();}
+function vMonat(){
+  var f=document.createDocumentFragment(),m=monthStart(sel,0),e=plus(monthStart(sel,1),-1),cal=h('div',{class:'cal'},WS.map(function(w){return h('div',{class:'w'},w);})),d,i,l=tasksOf(sel);
+  put(f,calHead());
+  for(i=0;i<wd(m);i++)put(cal,h('div'));
+  for(d=m;d<=e;d=plus(d,1))put(cal,calCell(d));
+  cal.addEventListener('keydown',function(ev){
+    var s={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[ev.key],n=s&&plus(sel,s);if(!s||!inY(n))return;
+    ev.preventDefault();sel=n;render();focusKey('d'+n);
+  });
+  put(f,h('div',{class:'month'},cal,h('aside',{},h('h2',{},lng(sel)),HOL[sel]?h('span',{class:'hn'},HOL[sel]):null,
+    l.length?l.map(function(t){return taskRow(t);}):h('p',{class:'empty',style:'padding:4px 0'},'Noch keine Termine oder Aufgaben.'),
+    addForm('kquick','z. B. 18:30 Zahnarzt','Neuer Termin am '+lng(sel),function(v){addTask(v,sel);}),
+    h('button',{class:'link',style:'margin-top:6px','data-k':'kday',onclick:function(){go('tag',sel);}},'Tag öffnen'))));
+  return f;
+}
+function calCell(d){
+  var l=tasksOf(d),mx=l.length>3?2:3,s=d===sel;
+  if(!inY(d))return h('div',{class:'day',style:'opacity:.4'},h('span',{class:'n'},+d.slice(8)));
+  return h('button',{class:dayCls(d,'day'),'data-k':'d'+d,'aria-pressed':String(s),'aria-label':dayLabel(d,l),title:HOL[d]||null,onclick:function(){sel=d;render();}},
+    h('span',{class:'n'},+d.slice(8)),HOL[d]?h('span',{class:'hn'},HOL[d]):null,
+    l.slice(0,mx).map(function(t){return h('span',{class:'chip'+(t.done?' y':'')},(t.time?t.time+' ':'')+t.title);}),l.length>mx?h('span',{class:'more'},'+ '+(l.length-mx)+' weitere'):null);
+}
+function vJahr(){
+  var f=document.createDocumentFragment(),has={};S.tasks.forEach(function(t){has[t.date]=1;});
+  put(f,calHead());
+  put(f,h('div',{class:'year'},MON.map(function(name,k){
+    var m=hd(k,1),e=plus(monthStart(m,1),-1),g=h('div',{class:'mg'},WS.map(function(w){return h('i',{},w);})),i,d;
+    function open(x){yearView=false;go('kal',x);}
+    for(i=0;i<wd(m);i++)put(g,h('span'));
+    for(d=m;d<=e;d=plus(d,1))(function(x){put(g,h('button',{class:dayCls(x,''),title:HOL[x]||null,'aria-label':dayLabel(x,has[x]?tasksOf(x):[]),onclick:function(){open(x);}},+x.slice(8),has[x]?h('b'):null));})(d);
+    return h('div',{class:'mini'},h('h2',{},h('button',{onclick:function(){open(m);}},name)),g);
+  })));
+  put(f,h('div',{class:'holl'},h('h2',{},'Feiertage 2027'),h('label',{'for':'land'},'Bundesland '),h('select',{id:'land','data-k':'land',onchange:function(){S.land=this.value;commit();}},LAND.map(function(x){return h('option',{value:x[0],selected:S.land===x[0]},x[1]);})),
+    h('ul',{},Object.keys(HOL).sort().map(function(d){return h('li',{},h('span',{},WS[wd(d)]+', '+dm(d)),HOL[d]);})),
+    S.land==='BY'?h('p',{class:'hint'},'Mariä Himmelfahrt gilt in Bayern nur in Gemeinden mit überwiegend katholischer Bevölkerung.'):null));
   return f;
 }
 /* Gewohnheiten */
